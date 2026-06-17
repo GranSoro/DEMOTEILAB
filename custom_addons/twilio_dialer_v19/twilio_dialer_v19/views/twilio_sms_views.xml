@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Send SMS ───────────────────────────────────────────────────── -->
+    <record id="action_send_sms_wizard" model="ir.actions.act_window">
+        <field name="name">Send SMS</field>
+        <field name="res_model">twilio.send.sms.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_twilio_send_sms_wizard_form" model="ir.ui.view">
+        <field name="name">twilio.send.sms.wizard.form</field>
+        <field name="model">twilio.send.sms.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send SMS via Twilio">
+                <group>
+                    <field name="from_number"/>
+                    <field name="to_number" placeholder="+56912345678"/>
+                    <field name="body" nolabel="1" placeholder="Message text…"/>
+                </group>
+                <footer>
+                    <button name="action_send_sms"
+                            string="Send"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── SMS History ───────────────────────────────────────────────── -->
+    <record id="action_fetch_sms_wizard" model="ir.actions.act_window">
+        <field name="name">Fetch SMS History</field>
+        <field name="res_model">twilio.fetch.sms.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_twilio_fetch_sms_wizard_form" model="ir.ui.view">
+        <field name="name">twilio.fetch.sms.wizard.form</field>
+        <field name="model">twilio.fetch.sms.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Fetch SMS from Twilio">
+                <!-- v19: <p> directly inside <form> is valid; avoid <p> inside <group> -->
+                <p class="text-muted">
+                    Click the button below to fetch the latest 50 SMS messages
+                    from your Twilio account.
+                </p>
+                <footer>
+                    <button name="action_fetch"
+                            string="Fetch SMS History"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- v19: view_id must match model name; type is 'list' not 'tree' -->
+    <record id="view_twilio_sms_line_list" model="ir.ui.view">
+        <field name="name">twilio.sms.line.list</field>
+        <field name="model">twilio.sms.line</field>
+        <field name="arch" type="xml">
+            <list string="SMS History" create="false" delete="false">
+                <field name="date_created"/>
+                <field name="from_number"/>
+                <field name="to_number"/>
+                <field name="body"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+</odoo>

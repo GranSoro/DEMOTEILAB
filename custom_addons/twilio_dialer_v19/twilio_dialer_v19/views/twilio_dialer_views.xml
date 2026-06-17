@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_click_to_call_wizard" model="ir.actions.act_window">
+        <field name="name">Twilio Dialer</field>
+        <field name="res_model">twilio.click.to.call.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <!-- v19: no hardcoded default phone numbers -->
+        <field name="context">{}</field>
+    </record>
+
+    <record id="view_twilio_click_to_call_wizard_form" model="ir.ui.view">
+        <field name="name">twilio.click.to.call.wizard.form</field>
+        <field name="model">twilio.click.to.call.wizard</field>
+        <field name="arch" type="xml">
+            <!--
+                v19 changes:
+                - Removed width="400px" attribute (not a standard Odoo form attribute)
+                - CSS scoped via class prefix to avoid leaking into parent page
+                - Added + and backspace buttons to dialpad
+                - Kept <style> tag (still supported in v19 views)
+            -->
+            <form string="Twilio Dialer">
+                <style>
+                    .td-container {
+                        background: #1a1a1a;
+                        border-radius: 20px;
+                        padding: 20px;
+                        color: white;
+                        font-family: 'Segoe UI', Roboto, sans-serif;
+                        max-width: 360px;
+                        margin: 0 auto;
+                    }
+                    .td-caller-info {
+                        display: flex;
+                        justify-content: space-between;
+                        font-size: 13px;
+                        color: #aaa;
+                        margin-bottom: 4px;
+                    }
+                    .td-display {
+                        background: #2a2a2a;
+                        border-radius: 10px;
+                        padding: 14px;
+                        margin: 12px 0;
+                        text-align: center;
+                        font-size: 26px;
+                        letter-spacing: 2px;
+                        border: 1px solid #444;
+                    }
+                    .td-dialpad {
+                        display: grid;
+                        grid-template-columns: repeat(3, 1fr);
+                        gap: 10px;
+                        margin: 16px 0;
+                    }
+                    .td-dialpad button {
+                        background: #2e2e2e;
+                        border: none;
+                        color: white;
+                        font-size: 22px;
+                        font-weight: 500;
+                        padding: 16px 0;
+                        border-radius: 50px;
+                        box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+                        cursor: pointer;
+                        transition: background 0.1s, transform 0.08s;
+                    }
+                    .td-dialpad button:hover  { background: #3a3a3a; transform: scale(1.02); }
+                    .td-dialpad button:active { background: #484848; transform: scale(0.97); }
+                    .td-actions {
+                        display: flex;
+                        justify-content: space-around;
+                        gap: 8px;
+                        margin: 12px 0 8px;
+                    }
+                    .td-call-btn {
+                        background: #00c851;
+                        color: white;
+                        font-weight: bold;
+                        border: none;
+                        padding: 12px 0;
+                        border-radius: 30px;
+                        font-size: 16px;
+                        flex: 1.2;
+                        cursor: pointer;
+                        transition: background 0.1s;
+                    }
+                    .td-call-btn:hover { background: #00a843; }
+                    .td-transparent {
+                        background: transparent !important;
+                        border: none !important;
+                        color: inherit !important;
+                        font-size: inherit !important;
+                        text-align: center !important;
+                        width: 100% !important;
+                        padding: 0 !important;
+                    }
+                </style>
+
+                <div class="td-container">
+
+                    <!-- From number + caller phone -->
+                    <div class="td-caller-info">
+                        <span>From:</span>
+                        <span>
+                            <field name="from_number"
+                                   nolabel="1"
+                                   class="td-transparent"
+                                   style="color:#00b0ff; width:auto; display:inline-block;"/>
+                        </span>
+                    </div>
+                    <div class="td-caller-info">
+                        <span>Your phone:</span>
+                        <span>
+                            <field name="caller_phone"
+                                   nolabel="1"
+                                   class="td-transparent"
+                                   placeholder="+56912345678"
+                                   style="color:#aaa; width:auto; display:inline-block;"/>
+                        </span>
+                    </div>
+
+                    <!-- Number display -->
+                    <div class="td-display">
+                        <field name="to_number"
+                               nolabel="1"
+                               placeholder="Enter number"
+                               class="td-transparent"
+                               style="font-size:26px;"/>
+                    </div>
+
+                    <!-- Dialpad: 4 rows × 3 cols -->
+                    <div class="td-dialpad">
+                        <button type="object" name="press_1"  string="1"/>
+                        <button type="object" name="press_2"  string="2"/>
+                        <button type="object" name="press_3"  string="3"/>
+                        <button type="object" name="press_4"  string="4"/>
+                        <button type="object" name="press_5"  string="5"/>
+                        <button type="object" name="press_6"  string="6"/>
+                        <button type="object" name="press_7"  string="7"/>
+                        <button type="object" name="press_8"  string="8"/>
+                        <button type="object" name="press_9"  string="9"/>
+                        <button type="object" name="press_plus"      string="+" style="font-size:20px;"/>
+                        <button type="object" name="press_0"         string="0"/>
+                        <button type="object" name="press_backspace" string="⌫" style="font-size:18px;"/>
+                    </div>
+
+                    <!-- Call button -->
+                    <div class="td-actions">
+                        <button type="object"
+                                name="action_initiate_call"
+                                string="📞  Call"
+                                class="td-call-btn"/>
+                    </div>
+
+                </div>
+            </form>
+        </field>
+    </record>
+
+</odoo>

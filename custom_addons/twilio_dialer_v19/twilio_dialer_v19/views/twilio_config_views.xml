@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_twilio_config" model="ir.actions.act_window">
+        <field name="name">Twilio Configuration</field>
+        <field name="res_model">twilio_config</field>
+        <!-- v19: view_mode uses 'list' not 'tree' -->
+        <field name="view_mode">list,form</field>
+        <field name="target">current</field>
+    </record>
+
+    <!-- List view -->
+    <record id="view_twilio_config_list" model="ir.ui.view">
+        <field name="name">twilio_config.list</field>
+        <field name="model">twilio_config</field>
+        <field name="arch" type="xml">
+            <list string="Twilio Configuration">
+                <field name="company_id"/>
+                <field name="account_sid"/>
+                <field name="default_from_number"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_twilio_config_form" model="ir.ui.view">
+        <field name="name">twilio_config.form</field>
+        <field name="model">twilio_config</field>
+        <field name="arch" type="xml">
+            <form string="Twilio Configuration">
+                <!-- v19: header bar for action buttons on regular forms -->
+                <header>
+                    <button name="action_test_connection"
+                            string="Test Connection"
+                            type="object"
+                            class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group string="Twilio Credentials">
+                        <!-- v19: no_create / no_open as dict options still valid -->
+                        <field name="company_id"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <field name="account_sid"
+                               placeholder="ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"/>
+                        <field name="auth_token" password="True"/>
+                        <field name="default_from_number"
+                               placeholder="+56212345678"/>
+                    </group>
+                    <group string="How to use">
+                        <div colspan="2" class="o_field_widget">
+                            <p>
+                                1. Enter your <b>Account SID</b> and <b>Auth Token</b>
+                                from <a href="https://console.twilio.com" target="_blank">console.twilio.com</a>.
+                            </p>
+                            <p>
+                                2. Click <b>Test Connection</b> to verify your credentials.
+                            </p>
+                            <p>
+                                3. Make sure <b>web.base.url</b> in System Parameters points
+                                to your public Odoo URL so Twilio can reach the TwiML webhook.
+                            </p>
+                        </div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>
